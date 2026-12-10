@@ -1,3 +1,5 @@
+require("dotenv").config();
+const connectDB = require("./config/db");
 const express = require("express");
 
 const app = express();
@@ -11,6 +13,8 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 });
